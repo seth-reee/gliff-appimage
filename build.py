@@ -65,7 +65,7 @@ def stage(package, appdir):
     (gliff_data / "pixbuf-loaders.cache").write_text("\n".join(pixbuf_lines) + "\n")
 
     for source in list(bundled.values()):
-        for line in run("ldd", source, capture=True).splitlines():
+        for line in run(loader, "--list", source, capture=True).splitlines():
             if "=> not found" in line:
                 raise ValueError(f"Unresolved dependency for {source.name}: {line.strip()}")
             match = re.match(r"\s*(?:(\S+)\s+=>\s+)?(/\S+)\s+\(", line)
