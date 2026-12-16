@@ -11,4 +11,5 @@ pkgs.mkShell {
 
   GLIFF_ADWAITA_ICONS = "${pkgs.adwaita-icon-theme}/share/icons/Adwaita";
   GLIFF_HICOLOR_ICONS = "${pkgs.hicolor-icon-theme}/share/icons/hicolor";
+  GLIFF_XKB_CONFIG = "${pkgs.xkeyboard-config}/etc/X11/xkb";
 }

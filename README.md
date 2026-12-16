@@ -7,10 +7,11 @@ and graphics drivers. The remote desktop runs its own `gliff-server`.
 
 ## Download a build
 
-GitHub Actions builds the x86-64 AppImage on every push to `master`. Open the
-latest successful [Build AppImage run](https://github.com/seth-reee/gliff-appimage/actions/workflows/appimage.yml)
-and download the `Gliff-AppImage-x86_64` artifact. Unzip it, then check the
-checksum and restore the executable bit.
+Download the x86-64 AppImage and `SHA256SUMS` from the
+[latest release](https://github.com/seth-reee/gliff-appimage/releases/latest).
+Check the checksum and make the AppImage executable.
+GitHub Actions also produces an [artifact](https://github.com/seth-reee/gliff-appimage/actions/workflows/appimage.yml)
+on every push to `master`.
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -32,7 +33,10 @@ SSH command path. On Omarchy, use `omarchy pkg add gliff` if needed.
 
 For Intel hardware decoding on NixOS, include `pkgs.intel-media-driver` in
 `hardware.graphics.extraPackages`. Gliff uses Vulkan and VA-API for its GPU
-pipeline. Add `--video cpu` to isolate a graphics driver issue.
+pipeline. On Fedora with Intel graphics, RPM Fusion Nonfree's
+`intel-media-driver` provides the VA-API H.264 decoder. Check for an H.264
+profile with `VAEntrypointVLD` in `vainfo`. Add `--video cpu` to isolate a
+graphics driver issue.
 
 ## Build locally
 

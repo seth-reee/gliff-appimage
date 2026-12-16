@@ -110,6 +110,11 @@ def stage(package, appdir):
             raise ValueError(f"Set {variable} or run the builder in nix-shell.")
         shutil.copytree(os.environ[variable], share / "icons" / theme, dirs_exist_ok=True)
 
+    xkb_config = os.environ.get("GLIFF_XKB_CONFIG")
+    if not xkb_config or not (Path(xkb_config) / "rules/evdev").is_file():
+        raise ValueError("Set GLIFF_XKB_CONFIG to the XKB data directory or run the builder in nix-shell.")
+    shutil.copytree(xkb_config, share / "X11/xkb")
+
     shutil.copy2(PROJECT / "AppRun", appdir / "AppRun")
     (appdir / "gliff.desktop").symlink_to("usr/share/applications/gliff.desktop")
     (appdir / "gliff.svg").symlink_to("usr/share/icons/hicolor/scalable/apps/gliff.svg")

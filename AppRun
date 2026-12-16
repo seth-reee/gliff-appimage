@@ -7,12 +7,22 @@ lib="$appdir/usr/lib"
 export XDG_DATA_DIRS="$share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 export GIO_EXTRA_MODULES="$lib/gio-modules"
 export GSETTINGS_SCHEMA_DIR="$share/glib-2.0/schemas"
+export XKB_CONFIG_ROOT="${XKB_CONFIG_ROOT:-$share/X11/xkb}"
 
 if [ -d /run/opengl-driver/lib ]; then
     lib="$lib:/run/opengl-driver/lib"
-    export LIBVA_DRIVERS_PATH="${LIBVA_DRIVERS_PATH:-/run/opengl-driver/lib/dri}"
     export XDG_DATA_DIRS="$XDG_DATA_DIRS:/run/opengl-driver/share"
 fi
+
+# Host GPU drivers may depend on libraries outside the bundled loader's defaults.
+multiarch="/usr/lib/$(uname -m)-linux-gnu"
+for host_lib in /usr/lib64 "$multiarch" /usr/lib; do
+    if [ -d "$host_lib" ]; then
+        lib="$lib:$host_lib"
+    fi
+done
+
+export LIBVA_DRIVERS_PATH="${LIBVA_DRIVERS_PATH:-/run/opengl-driver/lib/dri:/usr/lib64/dri-nonfree:/usr/lib64/dri-freeworld:/usr/lib64/dri:$multiarch/dri:/usr/lib/dri}"
 
 if [ "$#" -eq 1 ] && { [ "$1" = --help ] || [ "$1" = --version ]; }; then
     exec "$appdir/usr/lib/gliff-loader" --library-path "$lib" "$appdir/usr/bin/gliff" "$@"
