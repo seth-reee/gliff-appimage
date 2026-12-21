@@ -15,7 +15,7 @@ on every push to `master`.
 
 ```sh
 sha256sum -c SHA256SUMS
-chmod +x Gliff-0.4.3-x86_64.AppImage
+chmod +x Gliff-0.5.1-x86_64.AppImage
 ```
 
 ## Connect from Hyprland
@@ -24,7 +24,7 @@ Replace `username` and `remote-desktop.example` with your SSH username and
 the remote hostname or SSH alias.
 
 ```sh
-./Gliff-0.4.3-x86_64.AppImage --appimage-extract-and-run username@remote-desktop.example
+./Gliff-0.5.1-x86_64.AppImage --appimage-extract-and-run username@remote-desktop.example
 ```
 
 Extract-and-run mode works without FUSE or a system-wide AppImage package.
