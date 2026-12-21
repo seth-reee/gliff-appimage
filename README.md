@@ -24,7 +24,7 @@ Replace `username` and `remote-desktop.example` with your SSH username and
 the remote hostname or SSH alias.
 
 ```sh
-./Gliff-0.5.1-x86_64.AppImage --appimage-extract-and-run username@remote-desktop.example
+APPIMAGE_EXTRACT_AND_RUN=1 ./Gliff-0.5.1-x86_64.AppImage username@remote-desktop.example
 ```
 
 Extract-and-run mode works without FUSE or a system-wide AppImage package.

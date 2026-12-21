@@ -154,8 +154,13 @@ def main():
                     header = image_file.read(11)
                 if not header.startswith(b"\x7fELF") or header[8:11] != b"AI\x02":
                     raise ValueError("appimagetool did not produce a type 2 AppImage.")
-                if run(image, "--appimage-extract-and-run", "--version", capture=True).strip() != f"gliff {version}":
-                    raise ValueError("The generated AppImage failed its version check.")
+                image_version = subprocess.run(
+                    [image, "--version"], check=True, text=True,
+                    stdout=subprocess.PIPE, env=env,
+                ).stdout.strip()
+                # NixOS appimage-run may print an installation message before the version.
+                if image_version.splitlines()[-1:] != [f"gliff {version}"]:
+                    raise ValueError(f"The generated AppImage failed its version check: {image_version!r}")
                 destination = args.output / filename
                 image.replace(destination)
             print(destination)
